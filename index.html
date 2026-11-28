@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Pendaftaran Resmi VIP | Kode Referral: CUKIA99</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Memuat Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Memuat Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#07090E',
+                            900: '#0B0F19',
+                            800: '#131926',
+                            700: '#1E2638',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark-950 text-slate-200 font-sans antialiased selection:bg-amber-500 selection:text-dark-950 overflow-x-hidden">
+
+    <!-- Notifikasi Toast untuk Salin Kode Referral -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-dark-800 border border-amber-500/50 text-white px-5 py-3.5 rounded-2xl shadow-2xl shadow-amber-500/10 flex items-center gap-3 backdrop-blur-md">
+            <div class="bg-amber-500/20 text-amber-400 p-1.5 rounded-full">
+                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+                <p class="text-sm font-semibold text-white">Berhasil Disalin!</p>
+                <p class="text-xs text-slate-400">Kode referral <span class="text-amber-400 font-bold">cukia99</span> siap digunakan.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar / Navigasi Atas -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-dark-950/80 backdrop-blur-lg border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Brand -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-dark-950 font-extrabold text-xl shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                        <i data-lucide="crown" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-white">ALEXIS<span class="text-amber-400">VIP</span></span>
+                        <span class="block text-[10px] uppercase tracking-widest text-slate-400 -mt-1">Official Partner</span>
+                    </div>
+                </a>
+
+                <!-- Menu Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#keunggulan" class="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Keunggulan</a>
+                    <a href="#cara-daftar" class="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Cara Daftar</a>
+                    <a href="#faq" class="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">FAQ</a>
+                </nav>
+
+                <!-- Tombol CTA Navbar & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="https://alexiswanda.com/register?referral_code=cukia99" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-dark-950 font-bold text-sm px-5 py-2.5 rounded-xl shadow-lg shadow-amber-500/20 transition-all hover:scale-105 active:scale-95">
+                        <span>Daftar Sekarang</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-dark-800 border border-white/10 text-slate-300 hover:text-white">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-900 border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
+            <a href="#keunggulan" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:bg-dark-800 hover:text-amber-400">Keunggulan</a>
+            <a href="#cara-daftar" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:bg-dark-800 hover:text-amber-400">Cara Daftar</a>
+            <a href="#faq" class="block px-4 py-2.5 rounded-xl text-base font-medium text-slate-300 hover:bg-dark-800 hover:text-amber-400">FAQ</a>
+        </div>
+    </header>
+
+    <!-- Bagian Utama / Hero Section -->
+    <main>
+        <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-32 overflow-hidden">
+            <!-- Efek Cahaya Latar Belakang (Ambient Glow) -->
+            <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[90vw] max-w-4xl h-96 bg-amber-500/15 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none -z-10"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <!-- Badge Status -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dark-800/80 border border-amber-500/30 text-amber-400 text-xs sm:text-sm font-semibold mb-8 backdrop-blur-sm">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+                    </span>
+                    <span>Akses Pendaftaran Jalur Prioritas VIP Terbuka</span>
+                </div>
+
+                <!-- Headline Utama -->
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-7xl tracking-tight text-white max-w-4xl mx-auto leading-[1.15]">
+                    Bergabung Bersama Komunitas Eksklusif & Raih <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500">Keuntungan Maksimal</span>
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="mt-6 text-base sm:text-lg lg:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                    Daftarkan akun resmi Anda hari ini melalui tautan undangan khusus. Nikmati layanan prioritas 24/7, sistem transaksi kilat, dan bonus eksklusif member baru.
+                </p>
+
+                <!-- Kotak Kode Referral Interaktif -->
+                <div class="mt-10 max-w-md mx-auto">
+                    <div class="bg-dark-800/90 border border-white/10 p-2 rounded-2xl flex items-center justify-between shadow-2xl backdrop-blur-md">
+                        <div class="pl-4 text-left">
+                            <span class="block text-[11px] uppercase tracking-wider text-slate-400 font-medium">Kode Referral Resmi</span>
+                            <span id="referral-code-text" class="font-mono text-lg sm:text-xl font-bold text-amber-400 tracking-wider">cukia99</span>
+                        </div>
+                        <button onclick="copyReferralCode()" class="flex items-center gap-2 bg-dark-700 hover:bg-dark-600 active:bg-amber-500/20 text-white border border-white/10 px-4 py-3 rounded-xl text-sm font-semibold transition-all cursor-pointer">
+                            <i data-lucide="copy" class="w-4 h-4 text-amber-400"></i>
+                            <span id="copy-btn-label">Salin Kode</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tombol Call-to-Action (CTA) Utama -->
+                <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="https://alexiswanda.com/register?referral_code=cukia99" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-dark-950 font-extrabold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-xl shadow-amber-500/25 transition-all hover:-translate-y-0.5 active:translate-y-0">
+                        <i data-lucide="rocket" class="w-5 h-5"></i>
+                        <span>Daftar Akun VIP Sekarang</span>
+                    </a>
+                    <a href="#cara-daftar" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-dark-800 hover:bg-dark-700 text-slate-200 border border-white/10 font-semibold text-base px-7 py-4 rounded-2xl transition-all">
+                        <span>Pelajari Panduan</span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400"></i>
+                    </a>
+                </div>
+
+                <!-- Statistik Singkat / Kepercayaan -->
+                <div class="mt-16 pt-10 border-t border-white/5 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                    <div class="p-4 rounded-2xl bg-dark-900/50 border border-white/5">
+                        <p class="font-display font-extrabold text-2xl sm:text-3xl text-white">24/7</p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">Layanan Bantuan Aktif</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-dark-900/50 border border-white/5">
+                        <p class="font-display font-extrabold text-2xl sm:text-3xl text-amber-400">&lt; 2 Menit</p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">Proses Registrasi Instan</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-dark-900/50 border border-white/5">
+                        <p class="font-display font-extrabold text-2xl sm:text-3xl text-white">100%</p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">Keamanan Data Terenkripsi</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-dark-900/50 border border-white/5">
+                        <p class="font-display font-extrabold text-2xl sm:text-3xl text-cyan-400">VIP</p>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">Akses Promo Eksklusif</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Keunggulan & Fitur -->
+        <section id="keunggulan" class="py-20 lg:py-28 bg-dark-900/60 border-y border-white/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-amber-400 font-semibold text-sm uppercase tracking-widest">Mengapa Memilih Kami</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-3">Keunggulan Eksklusif Member Terdaftar</h2>
+                    <p class="text-slate-400 mt-4 text-base sm:text-lg">
+                        Dengan mendaftar menggunakan kode referral resmi <span class="text-amber-400 font-semibold">cukia99</span>, akun Anda langsung terhubung dengan fasilitas unggulan.
+                    </p>
+                </div>
+
+                <!-- Grid Kartu Keunggulan -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Kartu 1 -->
+                    <div class="group bg-dark-800/80 border border-white/10 hover:border-amber-500/40 rounded-3xl p-8 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-6 group-hover:scale-110 transition-transform">
+                                <i data-lucide="shield-check" class="w-7 h-7"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-3">Sistem Keamanan Berlapis</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Perlindungan privasi dan keamanan akun tingkat tinggi dengan enkripsi modern untuk memastikan kenyamanan penuh setiap saat.
+                            </p>
+                        </div>
+                        <a href="https://alexiswanda.com/register?referral_code=cukia99" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-amber-400 hover:text-amber-300 font-semibold text-sm group/link">
+                            <span>Klaim Akses Aman</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover/link:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+
+                    <!-- Kartu 2 (Highlight) -->
+                    <div class="group relative bg-gradient-to-b from-dark-800 to-dark-900 border-2 border-amber-500/50 rounded-3xl p-8 shadow-2xl shadow-amber-500/10 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                        <div class="absolute -top-3.5 right-6 bg-gradient-to-r from-amber-400 to-amber-500 text-dark-950 text-xs font-extrabold uppercase tracking-wider px-3.5 py-1 rounded-full">
+                            Paling Populer
+                        </div>
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-amber-500 text-dark-950 flex items-center justify-center mb-6 shadow-lg shadow-amber-500/30 group-hover:scale-110 transition-transform">
+                                <i data-lucide="gift" class="w-7 h-7"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-3">Bonus & Promo Referral</h3>
+                            <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                                Dapatkan penawaran selamat datang spesial serta akses ke berbagai event promo rutin khusus bagi pendaftar dengan kode <strong class="text-amber-400">cukia99</strong>.
+                            </p>
+                        </div>
+                        <a href="https://alexiswanda.com/register?referral_code=cukia99" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-dark-950 font-bold text-sm py-3.5 px-5 rounded-xl transition-colors">
+                            <span>Daftar & Ambil Bonus</span>
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+
+                    <!-- Kartu 3 -->
+                    <div class="group bg-dark-800/80 border border-white/10 hover:border-cyan-500/40 rounded-3xl p-8 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-6 group-hover:scale-110 transition-transform">
+                                <i data-lucide="zap" class="w-7 h-7"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white mb-3">Proses Cepat & Responsif</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                                Antarmuka platform yang ringan dan dioptimalkan untuk perangkat mobile maupun desktop, didukung tim support yang siap membantu kapan saja.
+                            </p>
+                        </div>
+                        <a href="https://alexiswanda.com/register?referral_code=cukia99" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-semibold text-sm group/link">
+                            <span>Mulai Registrasi Cepat</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover/link:translate-x-1 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian Cara Mendaftar Langkah Demi Langkah -->
+        <section id="cara-daftar" class="py-20 lg:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-cyan-400 font-semibold text-sm uppercase tracking-widest">Panduan Mudah</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-3">3 Langkah Singkat Membuat Akun</h2>
+                    <p class="text-slate-400 mt-4 text-base">
+                        Ikuti langkah sederhana berikut untuk mengaktifkan akun baru Anda dalam hitungan detik.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                    <!-- Langkah 1 -->
+                    <div class="bg-dark-900 border border-white/10 rounded-3xl p-8 relative">
+                        <div class="w-12 h-12 rounded-2xl bg-dark-800 border border-amber-500/30 text-amber-400 font-display font-extrabold text-xl flex items-center justify-center mb-6">
+                            1
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Klik Tautan Pendaftaran</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Tekan tombol <span class="text-white font-medium">"Daftar Sekarang"</span> di halaman ini untuk menuju formulir resmi dengan kode referral otomatis terisi.
+                        </p>
+                    </div>
+
+                    <!-- Langkah 2 -->
+                    <div class="bg-dark-900 border border-white/10 rounded-3xl p-8 relative">
+                        <div class="w-12 h-12 rounded-2xl bg-dark-800 border border-amber-500/30 text-amber-400 font-display font-extrabold text-xl flex items-center justify-center mb-6">
+                            2
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Lengkapi Data & Kode</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Isi username, kata sandi, dan informasi kontak yang valid. Pastikan kolom referral terisi kode <span class="text-amber-400 font-mono font-bold">cukia99</span>.
+                        </p>
+                    </div>
+
+                    <!-- Langkah 3 -->
+                    <div class="bg-dark-900 border border-white/10 rounded-3xl p-8 relative">
+                        <div class="w-12 h-12 rounded-2xl bg-dark-800 border border-amber-500/30 text-amber-400 font-display font-extrabold text-xl flex items-center justify-center mb-6">
+                            3
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Akun Siap Digunakan</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Selesaikan verifikasi singkat, masuk ke dalam dashboard akun Anda, dan nikmati seluruh fasilitas member VIP secara langsung.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Banner Ajakan di Bawah Langkah -->
+                <div class="mt-14 bg-gradient-to-r from-dark-800 via-dark-800 to-dark-900 border border-amber-500/30 rounded-3xl p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+                    <div class="text-center lg:text-left">
+                        <h3 class="font-display font-bold text-2xl text-white">Sudah siap bergabung sekarang?</h3>
+                        <p class="text-slate-400 text-sm sm:text-base mt-1">Tautan langsung mengarah ke halaman registrasi resmi dengan kode <span class="text-amber-400 font-semibold">cukia99</span>.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center gap-3 w-full lg:w-auto">
+                        <button onclick="copyReferralCode()" class="px-5 py-3.5 rounded-xl bg-dark-700 hover:bg-dark-600 text-white font-semibold text-sm border border-white/10 transition-colors cursor-pointer">
+                            Salin Kode: cukia99
+                        </button>
+                        <a href="https://alexiswanda.com/register?referral_code=cukia99" target="_blank" rel="noopener noreferrer" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-dark-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition-all">
+                            Buka Halaman Daftar &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian FAQ (Pertanyaan Umum) -->
+        <section id="faq" class="py-20 lg:py-28 bg-dark-900/60 border-t border-white/5">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <span class="text-amber-400 font-semibold text-sm uppercase tracking-widest">Pusat Informasi</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-3">Pertanyaan yang Sering Diajukan</h2>
+                </div>
+
+                <div class="space-y-4" id="faq-container">
+                    <!-- Item FAQ 1 -->
+                    <div class="bg-dark-800/80 border border-white/10 rounded-2xl overflow-hidden">
+                        <button onclick="toggleFaq(0)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                            <span class="font-semibold text-white text-base">Apakah pendaftaran melalui link ini gratis?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-amber-400 transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-4">
+                            Ya, pembuatan akun baru melalui tautan resmi <span class="text-slate-200">alexiswanda.com</span> sepenuhnya gratis tanpa biaya pendaftaran apa pun.
+                        </div>
+                    </div>
+
+                    <!-- Item FAQ 2 -->
+                    <div class="bg-dark-800/80 border border-white/10 rounded-2xl overflow-hidden">
+                        <button onclick="toggleFaq(1)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                            <span class="font-semibold text-white text-base">Apa fungsi kode referral cukia99 saat mendaftar?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-amber-400 transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-4">
+                            Kode referral <strong class="text-amber-400">cukia99</strong> menghubungkan akun Anda dengan jalur mitra resmi sehingga Anda berhak mendapatkan akses promo khusus member baru serta dukungan prioritas.
+                        </div>
+                    </div>
+
+                    <!-- Item FAQ 3 -->
+                    <div class="bg-dark-800/80 border border-white/10 rounded-2xl overflow-hidden">
+                        <button onclick="toggleFaq(2)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+                            <span class="font-semibold text-white text-base">Bagaimana jika kolom kode referral kosong saat membuka link?</span>
+                            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-amber-400 transition-transform duration-200"></i>
+                        </button>
+                        <div class="faq-answer hidden px-6 pb-5 text-sm text-slate-400 leading-relaxed border-t border-white/5 pt-4">
+                            Tautan di website ini sudah otomatis menyertakan parameter kode referral. Namun jika kolom terlihat kosong, Anda cukup menekan tombol <strong>"Salin Kode"</strong> di halaman ini dan menempelkannya (<span class="italic">paste</span>) pada kolom referral.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark-950 border-t border-white/10 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-12 border-b border-white/5">
+                <!-- Brand Info -->
+                <div class="text-center md:text-left">
+                    <div class="inline-flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-dark-950">
+                            <i data-lucide="crown" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white">ALEXIS<span class="text-amber-400">VIP</span></span>
+                    </div>
+                    <p class="text-slate-400 text-sm mt-3 max-w-md">
+                        Portal informasi & pendaftaran resmi mitra referral. Pastikan Anda selalu mengakses tautan pendaftaran yang terverifikasi.
+                    </p>
+                </div>
+
+                <!-- CTA Footer -->
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                    <div class="text-center sm:text-right">
+                        <span class="block text-xs text-slate-400">Kode Undangan Aktif</span>
+                        <span class="font-mono font-bold text-amber-400 text-base">cukia99</span>
+                    </div>
+                    <a href="https://alexiswanda.com/register?referral_code=cukia99" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-dark-950 font-bold text-sm px-6 py-3.5 rounded-xl shadow-lg shadow-amber-500/15 transition-all">
+                        <span>Daftar Akun Sekarang</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 Portal Pendaftaran Resmi. Hak Cipta Dilindungi.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#keunggulan" class="hover:text-slate-300 transition-colors">Keunggulan</a>
+                    <a href="#cara-daftar" class="hover:text-slate-300 transition-colors">Panduan</a>
+                    <a href="#faq" class="hover:text-slate-300 transition-colors">Bantuan</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Interaktivitas -->
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // Toggle Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Tutup menu mobile saat tautan diklik
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Fungsi Salin Kode Referral dengan fallback execCommand
+        function copyReferralCode() {
+            const referralCode = 'cukia99';
+            const tempInput = document.createElement('input');
+            tempInput.value = referralCode;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+
+            try {
+                document.execCommand('copy');
+                showCopyFeedback();
+            } catch (err) {
+                console.error('Gagal menyalin teks:', err);
+            }
+
+            document.body.removeChild(tempInput);
+        }
+
+        // Menampilkan feedback visual saat berhasil menyalin
+        function showCopyFeedback() {
+            const toast = document.getElementById('toast-notification');
+            const copyLabel = document.getElementById('copy-btn-label');
+
+            if (copyLabel) {
+                copyLabel.textContent = 'Tersalin!';
+                setTimeout(() => {
+                    copyLabel.textContent = 'Salin Kode';
+                }, 2500);
+            }
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Fungsi Accordion FAQ
+        function toggleFaq(index) {
+            const answers = document.querySelectorAll('.faq-answer');
+            const icons = document.querySelectorAll('.faq-icon');
+
+            answers.forEach((answer, i) => {
+                if (i === index) {
+                    const isHidden = answer.classList.contains('hidden');
+                    answer.classList.toggle('hidden');
+                    icons[i].style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+                } else {
+                    answer.classList.add('hidden');
+                    icons[i].style.transform = 'rotate(0deg)';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
